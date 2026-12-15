@@ -327,7 +327,7 @@ jobs:
           # when we ask it to load tests from that directory. This
           # might also save some build time?
           ls -l dist/
-          unzip -n dist/*.whl -d src
+          python -m zipfile -e dist/*.whl src
           retry pip install -e .[test]
       - name: Run tests with C extensions
         if: ${{ !startsWith(matrix.python-version, 'pypy') }}
